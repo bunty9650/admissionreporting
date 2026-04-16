@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky Education Group | Admission Form</title>
+  <style>
+    :root {
+      --bg: #f3f8ff;
+      --card: rgba(255, 255, 255, 0.95);
+      --text: #16324f;
+      --muted: #5f7893;
+      --primary: #1864d8;
+      --primary-dark: #124ca5;
+      --accent: #0fa968;
+      --accent-dark: #0a8852;
+      --border: #d8e4f3;
+      --shadow: 0 24px 60px rgba(24, 100, 216, 0.15);
+      --danger: #d64545;
+      --success: #109c5d;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(24, 100, 216, 0.12), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(15, 169, 104, 0.14), transparent 30%),
+        linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%);
+      min-height: 100vh;
+    }
+
+    .page-shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--primary-dark);
+    }
+
+    .hero p {
+      margin: 12px auto 0;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .app-grid {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(216, 228, 243, 0.85);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .form-card {
+      padding: 28px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 1.45rem;
+    }
+
+    .pill {
+      padding: 10px 14px;
+      background: rgba(24, 100, 216, 0.08);
+      color: var(--primary-dark);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    input,
+    select,
+    button,
+    textarea {
+      font: inherit;
+    }
+
+    input,
+    select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    input:hover,
+    select:hover {
+      transform: translateY(-1px);
+    }
+
+    input:focus,
+    select:focus {
+      border-color: rgba(24, 100, 216, 0.7);
+      box-shadow: 0 0 0 4px rgba(24, 100, 216, 0.12);
+    }
+
+    .hint,
+    .error-text,
+    .helper-text {
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    .hint,
+    .helper-text {
+      color: var(--muted);
+    }
+
+    .error-text {
+      color: var(--danger);
+      min-height: 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .submit-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .submit-btn {
+      position: relative;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 26px;
+      min-width: 200px;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      background: linear-gradient(135deg, #11be74, #0c8d55);
+      box-shadow: 0 18px 30px rgba(12, 141, 85, 0.24);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 36px rgba(12, 141, 85, 0.28);
+      filter: saturate(1.05);
+    }
+
+    .submit-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.8;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.32);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    .status-text {
+      color: var(--muted);
+      font-size: 0.92rem;
+      min-height: 20px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      min-width: 260px;
+      max-width: min(420px, calc(100vw - 36px));
+      background: #10243b;
+      color: #fff;
+      padding: 16px 18px;
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(6, 22, 39, 0.28);
+      transform: translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast.success {
+      background: linear-gradient(135deg, #0fa968, #0d7b4e);
+    }
+
+    .toast.error {
+      background: linear-gradient(135deg, #cc4747, #942b2b);
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        width: min(100% - 20px, 1120px);
+        padding-top: 20px;
+      }
+
+      .form-card,
+      .card-header {
+        flex-direction: column;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .submit-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .submit-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero">
+      <h1>Sky Education Group</h1>
+      <p>Fast, clean admission capture for agents and counsellors. Submit once, send to Google Sheets automatically, and trigger WhatsApp every time.</p>
+    </section>
+
+    <section class="app-grid">
+      <article class="card form-card">
+        <div class="card-header">
+          <div>
+            <h2>Lead / Admission Form</h2>
+            <p class="helper-text">All fields are required. Select “Other” anywhere to enter a custom value instantly.</p>
+          </div>
+          <div class="pill">WhatsApp + Sheets</div>
+        </div>
+
+        <form id="admissionForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="session">Select Session</label>
+              <select id="session" name="session" required>
+                <option value="">Select Session</option>
+                <option>January 2026</option>
+                <option>July 2026</option>
+                <option>Batch 2026</option>
+                <option>January 2027</option>
+                <option>July 2027</option>
+                <option>Batch 2027</option>
+                <option>January 2028</option>
+                <option>July 2028</option>
+                <option>Batch 2028</option>
+              </select>
+              <div class="error-text" data-error-for="session"></div>
+            </div>
+
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Enter student name" required>
+              <div class="error-text" data-error-for="name"></div>
+            </div>
+
+            <div class="field">
+              <label for="mobileNumber">Mobile Number</label>
+              <input id="mobileNumber" name="mobileNumber" type="tel" inputmode="numeric" maxlength="10" placeholder="10 digit mobile number" required>
+              <div class="error-text" data-error-for="mobileNumber"></div>
+            </div>
+
+            <div class="field">
+              <label for="universityName">University Name</label>
+              <select id="universityName" name="universityName" data-has-other="true" required>
+                <option value="">Select University</option>
+                <option>UU</option>
+                <option>Amity</option>
+                <option>SVSU</option>
+                <option>MAHE</option>
+                <option>GLA</option>
+                <option>SMU</option>
+                <option>MUJ</option>
+                <option>LPU</option>
+                <option>NIU</option>
+                <option>Parul</option>
+                <option>Andhra University</option>
+                <option>Mangalayatan OL</option>
+                <option>Haryana</option>
+                <option>Uttar Pradesh</option>
+                <option>Other</option>
+              </select>
+              <input class="hidden other-input" id="universityNameOther" name="universityNameOther" type="text" placeholder="Enter custom university name" data-parent="universityName">
+              <div class="error-text" data-error-for="universityName"></div>
+            </div>
+
+            <div class="field">
+              <label for="course">Course</label>
+              <select id="course" name="course" data-has-other="true" required>
+                <option value="">Select Course</option>
+                <option>MBA</option>
+                <option>MCOM</option>
+                <option>MA</option>
+                <option>MSc (Mathematics)</option>
+                <option>MSc (Economics)</option>
+                <option>MCA</option>
+                <option>BLIB</option>
+                <option>LLB</option>
+                <option>BBA</option>
+                <option>BA</option>
+                <option>BCA</option>
+                <option>B.Ed</option>
+                <option>M.Ed</option>
+                <option>D.Pharma</option>
+                <option>Other Courses</option>
+                <option>Other</option>
+              </select>
+              <input class="hidden other-input" id="courseOther" name="courseOther" type="text" placeholder="Enter custom course name" data-parent="course">
+              <div class="error-text" data-error-for="course"></div>
+            </div>
+
+            <div class="field">
+              <label for="paidFeesFor">Paid Fees For</label>
+              <select id="paidFeesFor" name="paidFeesFor" data-has-other="true" required>
+                <option value="">Select Fees Type</option>
+                <option>Semester</option>
+                <option>Annual</option>
+                <option>One Time</option>
+                <option>Registration</option>
+                <option>Other</option>
+              </select>
+              <input class="hidden other-input" id="paidFeesForOther" name="paidFeesForOther" type="text" placeholder="Enter custom fees type" data-parent="paidFeesFor">
+              <div class="error-text" data-error-for="paidFeesFor"></div>
+            </div>
+
+            <div class="field">
+              <label for="paymentMode">Payment Mode (Via From)</label>
+              <select id="paymentMode" name="paymentMode" data-has-other="true" required>
+                <option value="">Select Payment Mode</option>
+                <option>UPI</option>
+                <option>Cash</option>
+                <option>Credit Card</option>
+                <option>Debit Card</option>
+                <option>EMI</option>
+                <option>NetBanking</option>
+                <option>Other</option>
+              </select>
+              <input class="hidden other-input" id="paymentModeOther" name="paymentModeOther" type="text" placeholder="Enter custom payment mode" data-parent="paymentMode">
+              <div class="error-text" data-error-for="paymentMode"></div>
+            </div>
+
+            <div class="field">
+              <label for="amount">Amount</label>
+              <input id="amount" name="amount" type="number" min="1" step="0.01" placeholder="Enter amount" required>
+              <div class="error-text" data-error-for="amount"></div>
+            </div>
+
+            <div class="field">
+              <label for="admissionDate">Date of Admission</label>
+              <input id="admissionDate" name="admissionDate" type="date" required>
+              <div class="error-text" data-error-for="admissionDate"></div>
+            </div>
+
+            <div class="field">
+              <label for="agentName">Agent / Counsellor Name</label>
+              <select id="agentName" name="agentName" required>
+                <option value="">Select Agent / Counsellor</option>
+                <option>Anshika</option>
+                <option>Nishu</option>
+                <option>Bunty</option>
+                <option>Deepa Gupta</option>
+                <option>Aditya</option>
+              </select>
+              <div class="error-text" data-error-for="agentName"></div>
+            </div>
+
+            <div class="field">
+              <label for="leadSource">Lead Source</label>
+              <select id="leadSource" name="leadSource" data-has-other="true" required>
+                <option value="">Select Lead Source</option>
+                <option>Data</option>
+                <option>Reference</option>
+                <option>Meta</option>
+                <option>Other</option>
+              </select>
+              <input class="hidden other-input" id="leadSourceOther" name="leadSourceOther" type="text" placeholder="Enter custom lead source" data-parent="leadSource">
+              <div class="error-text" data-error-for="leadSource"></div>
+            </div>
+
+            <div class="field">
+              <label for="remark">Remark</label>
+              <input id="remark" name="remark" type="text" placeholder="Enter remark" required>
+              <div class="error-text" data-error-for="remark"></div>
+            </div>
+
+            <div class="field" id="admissionTypeField">
+              <label for="admissionType">Admission Type</label>
+              <select id="admissionType" name="admissionType" required>
+                <option value="">Select Admission Type</option>
+                <option>Admission Done</option>
+                <option>Registration</option>
+              </select>
+              <div class="error-text" data-error-for="admissionType"></div>
+            </div>
+          </div>
+
+          <div class="submit-row">
+            <button id="submitBtn" class="submit-btn" type="submit">Submit Form</button>
+            <div id="statusText" class="status-text">Ready to capture and send.</div>
+          </div>
+        </form>
+      </article>
+
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxwh1md76Eom4aqhRYJmLS_DPRmB9mYsrb_JSP2vAZvWkSV1r-pj4xsiqV9DBep0LfNCA/exec";
+    const WHATSAPP_NUMBER = "919289062707";
+
+    const form = document.getElementById("admissionForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusText = document.getElementById("statusText");
+    const toast = document.getElementById("toast");
+    const dropdownsWithOther = document.querySelectorAll("select[data-has-other='true']");
+    const sessionSelect = document.getElementById("session");
+    const paidFeesForSelect = document.getElementById("paidFeesFor");
+    const admissionTypeField = document.getElementById("admissionTypeField");
+    const admissionTypeSelect = document.getElementById("admissionType");
+
+    dropdownsWithOther.forEach((select) => {
+      select.addEventListener("change", () => toggleOtherField(select));
+      toggleOtherField(select);
+    });
+
+    paidFeesForSelect.addEventListener("change", syncAdmissionTypeVisibility);
+    syncAdmissionTypeVisibility();
+
+    document.getElementById("mobileNumber").addEventListener("input", (event) => {
+      event.target.value = event.target.value.replace(/\D/g, "").slice(0, 10);
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      clearErrors();
+      const data = collectFormData();
+      const validationErrors = validateForm(data);
+
+      if (validationErrors.length > 0) {
+        renderErrors(validationErrors);
+        showToast("Please fix the highlighted fields before submitting.", "error");
+        return;
+      }
+
+      try {
+        setSubmitting(true);
+        statusText.textContent = "Saving data to Google Sheets...";
+        const submitted = submitToSheets(data);
+
+        if (!submitted) {
+          throw new Error("Unable to submit data.");
+        }
+
+        window.setTimeout(() => {
+          openWhatsApp(data, null);
+          form.reset();
+          dropdownsWithOther.forEach(toggleOtherField);
+          syncAdmissionTypeVisibility();
+          statusText.textContent = "Submitted successfully. Opening WhatsApp...";
+          showToast("Form submitted successfully. WhatsApp message opened.", "success");
+          setSubmitting(false);
+        }, 2200);
+      } catch (error) {
+        console.error(error);
+        statusText.textContent = "Submit failed. Please verify the Apps Script URL once.";
+        showToast("Apps Script URL ya deployment me issue hai. Ek baar URL check karein.", "error");
+        setSubmitting(false);
+      }
+    });
+
+    function toggleOtherField(select) {
+      const otherInput = document.querySelector(`[data-parent='${select.id}']`);
+      if (!otherInput) {
+        return;
+      }
+
+      const isOtherSelected = select.value === "Other";
+      otherInput.classList.toggle("hidden", !isOtherSelected);
+      otherInput.required = isOtherSelected;
+
+      if (!isOtherSelected) {
+        otherInput.value = "";
+      }
+    }
+
+    function collectFormData() {
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+      const selectedSession = sessionSelect.value.trim();
+      const paidFeesFor = resolveFinalValue("paidFeesFor", data);
+      const admissionType = paidFeesFor === "Registration"
+        ? "Registration"
+        : data.admissionType;
+
+      return {
+        session: selectedSession,
+        name: data.name.trim(),
+        mobileNumber: data.mobileNumber.trim(),
+        universityName: resolveFinalValue("universityName", data),
+        course: resolveFinalValue("course", data),
+        paidFeesFor: paidFeesFor,
+        paymentMode: resolveFinalValue("paymentMode", data),
+        amount: data.amount.trim(),
+        admissionDate: data.admissionDate,
+        agentName: data.agentName.trim(),
+        leadSource: resolveFinalValue("leadSource", data),
+        remark: data.remark.trim(),
+        admissionType: admissionType
+      };
+    }
+
+    function syncAdmissionTypeVisibility() {
+      const shouldHideAdmissionType = paidFeesForSelect.value === "Registration";
+
+      admissionTypeField.classList.toggle("hidden", shouldHideAdmissionType);
+      admissionTypeSelect.required = !shouldHideAdmissionType;
+
+      if (shouldHideAdmissionType) {
+        admissionTypeSelect.value = "Registration";
+        return;
+      }
+
+      if (admissionTypeSelect.value === "Registration") {
+        admissionTypeSelect.value = "";
+      }
+    }
+
+    function resolveFinalValue(fieldName, data) {
+      const selectedValue = (data[fieldName] || "").trim();
+      const otherValue = (data[`${fieldName}Other`] || "").trim();
+      return selectedValue === "Other" ? otherValue : selectedValue;
+    }
+
+    function validateForm(data) {
+      const errors = [];
+
+      Object.entries(data).forEach(([key, value]) => {
+        if (!value) {
+          errors.push({ field: key, message: "This field is required." });
+        }
+      });
+
+      if (data.mobileNumber && !/^\d{10}$/.test(data.mobileNumber)) {
+        errors.push({ field: "mobileNumber", message: "Mobile number must be exactly 10 digits." });
+      }
+
+      if (data.amount && Number(data.amount) <= 0) {
+        errors.push({ field: "amount", message: "Amount must be greater than 0." });
+      }
+
+      return errors;
+    }
+
+    function renderErrors(errors) {
+      const uniqueErrors = new Map();
+
+      errors.forEach((error) => {
+        if (!uniqueErrors.has(error.field)) {
+          uniqueErrors.set(error.field, error.message);
+        }
+      });
+
+      uniqueErrors.forEach((message, field) => {
+        const errorNode = document.querySelector(`[data-error-for='${field}']`);
+        if (errorNode) {
+          errorNode.textContent = message;
+        }
+
+        const input = document.getElementById(field);
+        if (input) {
+          input.style.borderColor = "rgba(214, 69, 69, 0.8)";
+          input.style.boxShadow = "0 0 0 4px rgba(214, 69, 69, 0.12)";
+        }
+      });
+    }
+
+    function clearErrors() {
+      document.querySelectorAll(".error-text").forEach((node) => {
+        node.textContent = "";
+      });
+
+      form.querySelectorAll("input, select").forEach((field) => {
+        field.style.borderColor = "";
+        field.style.boxShadow = "";
+      });
+    }
+
+    function submitToSheets(data) {
+      const payload = new URLSearchParams();
+      const selectedSession = sessionSelect.value.trim() || data.session;
+      const orderedEntries = [
+        ["session", selectedSession],
+        ["selectSession", selectedSession],
+        ["selectedSession", selectedSession],
+        ["sessionName", selectedSession],
+        ["agentName", data.agentName],
+        ["counsellorName", data.agentName],
+        ["counselorName", data.agentName],
+        ["leadSource", data.leadSource],
+        ["remark", data.remark],
+        ["remarks", data.remark],
+        ["admissionType", data.admissionType],
+        ["status", data.admissionType],
+        ["name", data.name],
+        ["mobileNumber", data.mobileNumber],
+        ["universityName", data.universityName],
+        ["course", data.course],
+        ["paidFeesFor", data.paidFeesFor],
+        ["paymentMode", data.paymentMode],
+        ["amount", data.amount],
+        ["admissionDate", data.admissionDate]
+      ];
+
+      orderedEntries.forEach(([key, value]) => {
+        payload.append(key, value);
+      });
+      payload.append("payload", JSON.stringify(data));
+
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+        },
+        body: payload.toString()
+      });
+
+      return true;
+    }
+
+    function openWhatsApp(data, whatsappWindow) {
+      const confirmationTitle = data.admissionType === "Registration"
+        ? "Sky Education Group - Registration Done"
+        : "Sky Education Group - Admission Done";
+      const message = [
+        `*${confirmationTitle}*`,
+        ``,
+        `*Session:* ${data.session}`,
+        `*Student Name:* ${data.name}`,
+        `*Mobile Number:* ${data.mobileNumber}`,
+        ``,
+        `*University:* ${data.universityName}`,
+        `*Course:* ${data.course}`,
+        ``,
+        `*Fees Type:* ${data.paidFeesFor}`,
+        `*Payment Mode:* ${data.paymentMode}`,
+        `*Amount Paid:* Rs. ${data.amount}`,
+        ``,
+        `*Date of Admission:* ${data.admissionDate}`,
+        `*Handled By:* ${data.agentName}`,
+        `*Lead Source:* ${data.leadSource}`,
+        `*Remark:* ${data.remark}`,
+        ``,
+        `*Status:* ${data.admissionType}`
+      ].join("\n");
+
+      const encodedMessage = encodeURIComponent(message);
+      const appUrl = `whatsapp://send?phone=${WHATSAPP_NUMBER}&text=${encodedMessage}`;
+      const webUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+      const isMobile = /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent);
+
+      if (isMobile) {
+        window.location.href = appUrl;
+        window.setTimeout(() => {
+          window.location.href = webUrl;
+        }, 1200);
+        return;
+      }
+
+      window.open(webUrl, "_blank", "noopener");
+    }
+
+    function setSubmitting(isSubmitting) {
+      submitBtn.disabled = isSubmitting;
+      submitBtn.innerHTML = isSubmitting
+        ? '<span class="spinner" aria-hidden="true"></span>Submitting...'
+        : "Submit Form";
+    }
+
+    function showToast(message, type) {
+      toast.textContent = message;
+      toast.className = `toast ${type} show`;
+
+      window.clearTimeout(showToast.timeoutId);
+      showToast.timeoutId = window.setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3500);
+    }
+  </script>
+</body>
+</html>
